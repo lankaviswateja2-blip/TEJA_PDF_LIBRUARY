@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172b">
+<title>TEJA PDF LIBRARY</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #10172b;
+    color: white;
+    padding-bottom: 90px;
+}
+
+header {
+    padding: 23px 18px;
+    background: #182440;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header h2 {
+    font-size: 19px;
+    color: #ffffff;
+}
+
+header p {
+    color: #aab9d8;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.status {
+    color: #62e6a4;
+    font-size: 11px;
+}
+
+.container {
+    padding: 18px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.welcome {
+    background: linear-gradient(120deg,#354f9c,#7045a8);
+    padding: 23px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.welcome h1 {
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.welcome p {
+    color: #e0e6ff;
+    font-size: 13px;
+}
+
+.search {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #34415e;
+    border-radius: 12px;
+    background: #1c2943;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 24px;
+}
+
+h3 {
+    margin-bottom: 14px;
+    font-size: 17px;
+}
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+}
+
+.subject {
+    border: 1px solid #35415c;
+    border-radius: 16px;
+    padding: 19px 14px;
+    background: #1b2943;
+    color: white;
+    text-align: left;
+    min-height: 115px;
+    cursor: pointer;
+}
+
+.subject:active {
+    transform: scale(.97);
+}
+
+.subject .symbol {
+    font-size: 27px;
+    margin-bottom: 13px;
+    display: block;
+}
+
+.subject strong {
+    display: block;
+    font-size: 15px;
+}
+
+.subject small {
+    color: #aab9d8;
+    margin-top: 7px;
+    display: block;
+}
+
+.lac {border-left: 4px solid #6090ff;}
+.mp {border-left: 4px solid #3ed6a0;}
+.clang {border-left: 4px solid #ffb45c;}
+.dld {border-left: 4px solid #bd91ff;}
+
+.section {
+    margin-top: 28px;
+}
+
+.pdf-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pdf-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1b2943;
+    padding: 13px;
+    border-radius: 12px;
+    border: 1px solid #34415c;
+}
+
+.pdf-icon {
+    background: #582d43;
+    color: #ff9db5;
+    padding: 13px 9px;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.pdf-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pdf-info strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.pdf-info small {
+    display: block;
+    color: #aab9d8;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+.pdf-item button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 6px;
+    font-size: 20px;
+}
+
+.fab {
+    position: fixed;
+    bottom: 25px;
+    right: 23px;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#6487ff,#995cff);
+    color: white;
+    font-size: 35px;
+    box-shadow: 0 5px 25px #536dff66;
+    cursor: pointer;
+}
+
+dialog {
+    border: none;
+    background: #182440;
+    color: white;
+    width: 100%;
+    max-width: 550px;
+    position: fixed;
+    margin: auto auto 0;
+    padding: 25px 20px;
+    border-radius: 23px 23px 0 0;
+}
+
+dialog::backdrop {
+    background: #000b;
+}
+
+dialog h2 {
+    margin-bottom: 20px;
+}
+
+dialog label {
+    display: block;
+    font-size: 13px;
+    margin: 15px 0 8px;
+}
+
+dialog input, dialog select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    background: #0f192e;
+    border: 1px solid #3d4d6e;
+    color: white;
+}
+
+.dialog-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 11px;
+    background: #6685ff;
+    color: white;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.close {
+    float: right;
+    background: #34415c;
+    border: none;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 8px;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px 10px;
+    color: #aab9d8;
+    font-size: 13px;
+}
+
+.reader {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #10172b;
+    display: flex;
+    flex-direction: column;
+}
+
+.reader[hidden] {
+    display: none;
+}
+
+.reader-header {
+    background: #1b2943;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.reader-header strong {
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.reader-controls {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    align-items: center;
+    justify-content: center;
+    background: #182440;
+}
+
+.reader-controls button {
+    background: #35466b;
+    border: none;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 8px;
+}
+
+.reader-stage {
+    flex: 1;
+    overflow: auto;
+    background: #394150;
+    padding: 10px;
+    text-align: center;
+}
+
+.reader-stage canvas {
+    max-width: 100%;
+    height: auto;
+    background: white;
+}
+
+.toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    color: #111827;
+    border-radius: 10px;
+    padding: 12px 17px;
+    display: none;
+    z-index: 30;
+    font-size: 12px;
+}
+
+@media(min-width:600px) {
+    .subjects {
+        grid-template-columns: repeat(4,1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h2>📚 TEJA PDF LIBRARY</h2>
+        <p>Your Personal Study Library</p>
+    </div>
+    <span class="status">● Offline</span>
+</header>
+
+<main class="container" id="home">
+
+    <div class="welcome">
+        <h1>Welcome Back!</h1>
+        <p>All your study materials in one place.</p>
+    </div>
+
+    <input
+        type="search"
+        id="search"
+        class="search"
+        placeholder="🔍 Search subjects or PDFs..."
+    >
+
+    <h3>My Subjects</h3>
+
+    <div class="subjects">
+
+        <button class="subject lac" onclick="filterSubject('LAC')">
+            <span class="symbol">📘</span>
+            <strong>LAC</strong>
+            <small id="count-LAC">0 PDFs</small>
+        </button>
+
+        <button class="subject mp" onclick="filterSubject('MP')">
+            <span class="symbol">📗</span>
+            <strong>MP</strong>
+            <small id="count-MP">0 PDFs</small>
+        </button>
+
+        <button class="subject clang" onclick="filterSubject('C-Language')">
+            <span class="symbol">💻</span>
+            <strong>C-Language</strong>
+            <small id="count-C-Language">0 PDFs</small>
+        </button>
+
+        <button class="subject dld" onclick="filterSubject('DLD')">
+            <span class="symbol">⚙️</span>
+            <strong>DLD</strong>
+            <small id="count-DLD">0 PDFs</small>
+        </button>
+
+    </div>
+
+    <div class="section">
+        <h3 id="listHeading">Recently Added</h3>
+        <div class="pdf-list" id="pdfList">
+            <div class="empty">
+                No PDFs added yet.<br><br>
+                Click the + button to add your first PDF.
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<button class="fab" id="addButton" aria-label="Add PDF">+</button>
+
+<!-- ADD PDF DIALOG -->
+
+<dialog id="addDialog">
+
+    <button class="close" onclick="closeAdd()">✕</button>
+
+    <h2>Add New PDF</h2>
+
+    <label>Select PDF</label>
+    <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+
+    <label>PDF Name (Optional)</label>
+    <input type="text" id="pdfTitle" placeholder="Enter PDF name">
+
+    <label>Search Subject</label>
+    <input
+        type="search"
+        id="subjectSearch"
+        placeholder="Search LAC, MP, C-Language, DLD"
+    >
+
+    <label>Select Subject</label>
+    <select id="subjectSelect">
+        <option value="">Choose Subject</option>
+        <option value="LAC">LAC</option>
+        <option value="MP">MP</option>
+        <option value="C-Language">C-Language</option>
+        <option value="DLD">DLD</option>
+    </select>
+
+    <button class="dialog-btn" id="saveButton">
+        SAVE PDF
+    </button>
+
+</dialog>
+
+<!-- PDF READER -->
+
+<div class="reader" id="reader" hidden>
+
+    <div class="reader-header">
+        <button onclick="closeReader()">← Back</button>
+        <strong id="readerTitle">PDF Reader</strong>
+        <button onclick="closeReader()">✕</button>
+    </div>
+
+    <div class="reader-controls">
+        <button onclick="changeZoom(-0.2)">−</button>
+        <span id="zoomText">100%</span>
+        <button onclick="changeZoom(0.2)">+</button>
+        <button onclick="changePage(-1)">❮</button>
+        <span id="pageText">1 / 1</span>
+        <button onclick="changePage(1)">❯</button>
+    </div>
+
+    <div class="reader-stage" id="readerStage">
+        <canvas id="pdfCanvas"></canvas>
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+
+// PDF.js reader library
+import * as pdfjsLib from
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs";
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs";
+
+// DATABASE
+let db;
+let pdfs = [];
+let selectedSubject = "";
+let activePdf = null;
+let pdfDocument = null;
+let pageNumber = 1;
+let zoom = 1;
+
+const subjects = ["LAC","MP","C-Language","DLD"];
+
+function openDatabase() {
+    return new Promise((resolve,reject) => {
+
+        const request = indexedDB.open("TejaPDFLibrary",1);
+
+        request.onupgradeneeded = () => {
+            const database = request.result;
+
+            if(!database.objectStoreNames.contains("pdfs")) {
+                database.createObjectStore("pdfs",{
+                    keyPath:"id"
+                });
+            }
+        };
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+function saveToDatabase(pdf) {
+    return new Promise((resolve,reject) => {
+
+        const tx = db.transaction("pdfs","readwrite");
+        tx.objectStore("pdfs").put(pdf);
+
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+    });
+}
+
+function loadDatabase() {
+    return new Promise((resolve,reject) => {
+
+        const request = db.transaction("pdfs")
+            .objectStore("pdfs").getAll();
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+function deleteFromDatabase(id) {
+    return new Promise((resolve,reject) => {
+
+        const tx = db.transaction("pdfs","readwrite");
+        tx.objectStore("pdfs").delete(id);
+
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+    });
+}
+
+async function refresh() {
+    pdfs = await loadDatabase();
+    pdfs.sort((a,b) => b.date-a.date);
+    render();
+}
+
+function notify(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    },2200);
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, c =>
+        ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])
+    );
+}
+
+function render() {
+
+    subjects.forEach(subject => {
+        const count = pdfs.filter(p => p.subject===subject).length;
+
+        document.getElementById("count-"+subject).textContent =
+            count+" PDFs";
+    });
+
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    let filtered = pdfs.filter(pdf => {
+
+        const matchesSubject =
+            !selectedSubject || pdf.subject===selectedSubject;
+
+        const matchesSearch =
+            pdf.title.toLowerCase().includes(search) ||
+            pdf.subject.toLowerCase().includes(search) ||
+            pdf.fileName.toLowerCase().includes(search);
+
+        return matchesSubject && matchesSearch;
+    });
+
+    document.getElementById("listHeading").textContent =
+        selectedSubject ? selectedSubject+" PDFs" :
+        search ? "Search Results" : "Recently Added";
+
+    const list = document.getElementById("pdfList");
+
+    if(filtered.length===0) {
+        list.innerHTML = `
+        <div class="empty">
+            No PDFs found.<br><br>
+            Tap + to add a PDF.
+        </div>`;
+        return;
+    }
+
+    list.innerHTML = filtered.map(pdf => `
+        <div class="pdf-item">
+            <div class="pdf-icon">PDF</div>
+
+            <div class="pdf-info">
+                <strong>${escapeHTML(pdf.title)}</strong>
+                <small>${escapeHTML(pdf.subject)} · ${formatSize(pdf.size)}</small>
+            </div>
+
+            <button data-open="${pdf.id}">›</button>
+            <button data-options="${pdf.id}">⋮</button>
+        </div>
+    `).join("");
+}
+
+function formatSize(bytes) {
+    return bytes < 1024*1024
+        ? Math.round(bytes/1024)+" KB"
+        : (bytes/1024/1024).toFixed(1)+" MB";
+}
+
+window.filterSubject = function(subject) {
+    selectedSubject =
+        selectedSubject===subject ? "" : subject;
+    render();
+};
+
+document.getElementById("search")
+    .addEventListener("input",() => {
+        selectedSubject = "";
+        render();
+    });
+
+document.getElementById("addButton")
+    .addEventListener("click",() => {
+
+        document.getElementById("addDialog").showModal();
+    });
+
+window.closeAdd = function() {
+    document.getElementById("addDialog").close();
+};
+
+document.getElementById("subjectSearch")
+    .addEventListener("input",e => {
+
+        const query = e.target.value.toLowerCase();
+
+        const match = subjects.find(s =>
+            s.toLowerCase().includes(query)
+        );
+
+        if(match) {
+            document.getElementById("subjectSelect").value=match;
+        }
+    });
+
+document.getElementById("saveButton")
+    .addEventListener("click",async () => {
+
+        const file = document.getElementById("pdfFile").files[0];
+        const subject = document.getElementById("subjectSelect").value;
+
+        const customTitle =
+            document.getElementById("pdfTitle").value.trim();
+
+        if(!file) {
+            alert("Please select a PDF file.");
+            return;
+        }
+
+        if(file.type!=="application/pdf" &&
+           !file.name.toLowerCase().endsWith(".pdf")) {
+            alert("Please select a valid PDF.");
+            return;
+        }
+
+        if(!subject) {
+            alert("Please select a subject.");
+            return;
+        }
+
+        const title = customTitle ||
+            file.name.replace(/\.pdf$/i,"");
+
+        const pdf = {
+            id: crypto.randomUUID(),
+            title,
+            fileName:file.name,
+            subject,
+            size:file.size,
+            date:Date.now(),
+            blob:file
+        };
+
+        try {
+            await saveToDatabase(pdf);
+
+            document.getElementById("addDialog").close();
+
+            document.getElementById("pdfFile").value="";
+            document.getElementById("pdfTitle").value="";
+            document.getElementById("subjectSearch").value="";
+            document.getElementById("subjectSelect").value="";
+
+            selectedSubject="";
+            await refresh();
+            notify("PDF saved successfully!");
+        } catch(error) {
+            alert("Could not save PDF. Check your device storage.");
+        }
+    });
+
+document.getElementById("pdfList")
+    .addEventListener("click",async e => {
+
+        const openButton = e.target.closest("[data-open]");
+        const optionButton = e.target.closest("[data-options]");
+
+        if(openButton) {
+            const pdf = pdfs.find(p =>
+                p.id===openButton.dataset.open
+            );
+
+            await openPDF(pdf);
+        }
+
+        if(optionButton) {
+            const pdf = pdfs.find(p =>
+                p.id===optionButton.dataset.options
+            );
+
+            managePDF(pdf);
+        }
+    });
+
+async function openPDF(pdf) {
+
+    activePdf=pdf;
+    pageNumber=1;
+    zoom=1;
+
+    document.getElementById("home").hidden=true;
+    document.getElementById("addButton").hidden=true;
+    document.getElementById("reader").hidden=false;
+
+    document.getElementById("readerTitle").textContent=pdf.title;
+
+    try {
+        const bytes=await pdf.blob.arrayBuffer();
+
+        pdfDocument=await pdfjsLib.getDocument({
+            data:bytes
+        }).promise;
+
+        await renderPage();
+    } catch(error) {
+        alert("Unable to open this PDF.");
+        closeReader();
+    }
+}
+
+async function renderPage() {
+
+    if(!pdfDocument) return;
+
+    const page=await pdfDocument.getPage(pageNumber);
+
+    const availableWidth =
+        Math.max(250,document.getElementById("readerStage").clientWidth-20);
+
+    const original=page.getViewport({scale:1});
+
+    const scale=Math.min(
+        availableWidth/original.width,
+        1.8
+    )*zoom;
+
+    const viewport=page.getViewport({scale});
+
+    const canvas=document.getElementById("pdfCanvas");
+    const context=canvas.getContext("2d");
+
+    const ratio=Math.min(window.devicePixelRatio||1,2);
+
+    canvas.width=viewport.width*ratio;
+    canvas.height=viewport.height*ratio;
+    canvas.style.width=viewport.width+"px";
+    canvas.style.height=viewport.height+"px";
+
+    await page.render({
+        canvasContext:context,
+        viewport,
+        transform:[ratio,0,0,ratio,0,0]
+    }).promise;
+
+    document.getElementById("pageText").textContent=
+        pageNumber+" / "+pdfDocument.numPages;
+
+    document.getElementById("zoomText").textContent=
+        Math.round(zoom*100)+"%";
+}
+
+window.changePage = async function(direction) {
+
+    if(!pdfDocument) return;
+
+    const next=pageNumber+direction;
+
+    if(next<1 || next>pdfDocument.numPages) return;
+
+    pageNumber=next;
+    await renderPage();
+};
+
+window.changeZoom = async function(direction) {
+
+    zoom=Math.min(2.5,Math.max(.5,zoom+direction));
+    await renderPage();
+};
+
+window.closeReader = function() {
+
+    pdfDocument?.destroy();
+    pdfDocument=null;
+
+    document.getElementById("reader").hidden=true;
+    document.getElementById("home").hidden=false;
+    document.getElementById("addButton").hidden=false;
+};
+
+async function managePDF(pdf) {
+
+    const choice=prompt(
+        `PDF: ${pdf.title}\n\n1. Rename\n2. Move\n3. Delete\n\nEnter 1, 2 or 3:`
+    );
+
+    if(choice==="1") {
+
+        const name=prompt("Enter new PDF name:",pdf.title);
+
+        if(name && name.trim()) {
+            pdf.title=name.trim();
+            await saveToDatabase(pdf);
+            await refresh();
+            notify("PDF renamed!");
+        }
+
+    } else if(choice==="2") {
+
+        const subject=prompt(
+            "Enter subject: LAC, MP, C-Language, DLD",
+            pdf.subject
+        );
+
+        if(subject && subjects.includes(subject.trim())) {
+            pdf.subject=subject.trim();
+            await saveToDatabase(pdf);
+            await refresh();
+            notify("PDF moved!");
+        }
+
+    } else if(choice==="3") {
+
+        if(confirm("Delete this PDF permanently from the app?")) {
+            await deleteFromDatabase(pdf.id);
+            await refresh();
+            notify("PDF deleted!");
+        }
+    }
+}
+
+(async function startApp() {
+
+    try {
+        db=await openDatabase();
+
+        if(navigator.storage?.persist) {
+            await navigator.storage.persist();
+        }
+
+        await refresh();
+
+        if("serviceWorker" in navigator &&
+           location.protocol.startsWith("http")) {
+            navigator.serviceWorker.register("./service-worker.js")
+                .catch(console.error);
+        }
+
+    } catch(error) {
+        alert("Unable to open local PDF storage.");
+        console.error(error);
+    }
+
+})();
+
+</script>
+
+</body>
+</html>
